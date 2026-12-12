@@ -306,7 +306,7 @@
     object-fit: cover;
     filter: saturate(.88) sepia(.09);
   }
-  .avatar__img--sanya { object-position: 50% 42%; }
+  .avatar__img--sanya { object-position: 50% 15%; }
   /* кольцо реагирует только на реальную интерактивность — ссылки, в том числе с клавиатуры */
   .author:focus-within .avatar,
   .author:has(.author__links a:hover) .avatar {
@@ -428,6 +428,98 @@
   .story__body strong { color: var(--text-primary); font-weight: 700; }
 
 
+  /* --- Реакции: карусель на нативном scroll-snap — листается пальцем без JS --- */
+  .section--ruled { border-block-start: 1px solid var(--border); }
+
+  /* надзаголовок и стрелки — одна строка: линия надзаголовка упирается в кнопки */
+  .reactions__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+  }
+  .reactions__head .eyebrow { flex: 1; margin-block-end: 0; }
+
+  .carousel__nav { display: flex; gap: var(--space-2); flex-shrink: 0; }
+  .carousel__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background var(--duration) var(--ease),
+                border-color var(--duration) var(--ease),
+                opacity var(--duration) var(--ease);
+  }
+  .carousel__btn svg { width: 1.25rem; height: 1.25rem; }
+  .carousel__btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--accent-tint); }
+  .carousel__btn:disabled { opacity: .4; cursor: default; }
+  /* все отзывы помещаются — листать нечего */
+  .carousel--static .carousel__nav,
+  .carousel--static .carousel__dots { visibility: hidden; }
+
+  .carousel__track {
+    --per-view: 3;
+    --gap: var(--space-5);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    gap: var(--gap);
+    margin: 0;
+    /* место под тень карточек, чтобы overflow её не срезал */
+    padding: var(--space-2) 0 var(--space-5);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .carousel__track::-webkit-scrollbar { display: none; }
+  /* отзывы — это реальные сообщения, поэтому и выглядят как пузыри из переписки */
+  .review { scroll-snap-align: start; display: flex; align-items: flex-start; }
+  .review__bubble {
+    position: relative;
+    margin: 0 0 var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-radius: 1.5rem;
+    background: var(--surface-sunken);
+    font-size: var(--text-md);
+    line-height: 1.4;
+    color: var(--text-primary);
+    text-wrap: pretty;
+  }
+  /* реакция на сообщение, как в мессенджере: кружок на нижней кромке пузыря */
+  .review__react {
+    position: absolute;
+    inset-block-end: -1.1rem;
+    inset-inline-start: var(--space-3);
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--surface-sunken);
+    box-shadow: 0 0 0 3px var(--surface-page);
+    font-size: .95rem;
+    line-height: 1;
+  }
+
+  .carousel__dots { display: flex; justify-content: center; gap: var(--space-2); }
+  .carousel__dot {
+    width: .5rem;
+    height: .5rem;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    transition: width var(--duration) var(--ease), background var(--duration) var(--ease);
+  }
+  .carousel__dot.is-active { width: 1.5rem; background: var(--accent); }
+
   /* --- Как получить: заголовок и текст делят полосу, без пустого правого поля --- */
   .get__grid {
     display: grid;
@@ -497,10 +589,10 @@
   /* --- Авторы --- */
   .authors__list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-7);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-6);
     /* уже контейнера: команда должна читаться группой, а не точками в ряду */
-    max-width: 54rem;
+    max-width: 58rem;
     margin-inline: auto;
     margin-block-start: var(--space-5);
     padding: 0;
@@ -552,6 +644,7 @@
     .hero__bridge { height: clamp(8rem, 26vw, 15rem); }
     .hero__pin  { width: min(15rem, 100%); }
     .authors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 30rem; }
+    .carousel__track { --per-view: 2; }
   }
 
   /* Мобильный: значок над заголовком, действия на всю ширину */
@@ -572,6 +665,9 @@
     .hero__actions .btn { width: 100%; }
     .support { padding: var(--space-5); }
     .authors__list { grid-template-columns: minmax(0, 1fr); max-width: 22rem; }
+    /* соседняя карточка выглядывает из-за края — видно, что ряд листается */
+    .carousel__track { --per-view: 1.15; --gap: var(--space-4); }
+    .carousel__nav { display: none; }
     .chip { padding-inline: var(--space-2); }
     .author {
       display: grid;
@@ -591,6 +687,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .carousel__track { scroll-behavior: auto; }
     .hero__pin { animation: none; }
     *, *::before, *::after { transition-duration: .01ms !important; }
   }
