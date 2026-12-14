@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /drafts/
+Disallow: /feedback/
+Disallow: /nazook-pin/drafts/
+Disallow: /nazook-pin/feedback/
 
 Sitemap: https://kvendingoldo.github.io/nazook-pin/sitemap.xml
