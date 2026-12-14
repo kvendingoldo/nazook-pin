@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/nazuk.png" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="styles.css?v=2026.12.14.15">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDTZP5RLRK"></script>
@@ -82,15 +82,20 @@
         </p>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#story">История значка</a>
-          <a class="btn btn--secondary" href="#authors">Авторы</a>
+          <a class="btn btn--primary" href="#get">Хочу назук</a>
+          <a class="btn btn--secondary" href="#story">История значка</a>
         </div>
       </div>
 
       <div class="hero__pin-wrap">
-        <img class="hero__pin" src="assets/nazuk.png" width="1254" height="1254"
-             fetchpriority="high" decoding="async"
-             alt="Эмалевый значок «Назук» — два назука с золотистой корочкой">
+        <div class="hero__pin pin3d">
+          <div class="pin3d__tilt">
+            <img src="assets/nazuk.png" width="1254" height="1254"
+                 fetchpriority="high" decoding="async"
+                 alt="Эмалевый значок «Назук» — два назука с золотистой корочкой">
+            <span class="pin3d__glare" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -415,6 +420,81 @@
     </div>
   </section>
 
+  <!-- ================= НАЗУК ПУТЕШЕСТВУЕТ ================= -->
+  <section class="section section--ruled" id="travels" aria-labelledby="travels-title">
+    <div class="container">
+      <p class="eyebrow">Назук путешествует</p>
+      <div class="get__grid">
+        <h2 class="get__heading travels__heading" id="travels-title">Ждём ваши фото с&nbsp;назуком <span class="travels__accent">со&nbsp;всего мира</span></h2>
+        <div>
+          <p class="get__text">Назук уже добрался от&nbsp;Саратова до&nbsp;Лондона, Тбилиси, Дубая и&nbsp;даже Мальдив. Нам очень хочется увидеть, куда он&nbsp;доберётся дальше.</p>
+          <p class="get__text">Сфотографируйте значок на&nbsp;фоне любимого места, достопримечательности или просто красивого вида и&nbsp;отметьте нас в&nbsp;сторис или публикации. Мы&nbsp;с&nbsp;удовольствием поделимся вашими фото!</p>
+          <a class="igcard" href="https://www.instagram.com/nazook.saratov" target="_blank" rel="noopener" aria-label="Открыть Instagram назука">
+            <span class="igcard__avatar"><img src="assets/nazuk.png" width="1254" height="1254" loading="lazy" decoding="async" alt=""></span>
+            <span class="igcard__text">
+              <span class="igcard__name">nazook.saratov</span>
+              <span class="igcard__sub">Назук · Саратовский значок</span>
+            </span>
+            <span class="igcard__btn" aria-hidden="true">Открыть</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="marquee" role="region" aria-label="Фото назука из путешествий">
+        <ul class="marquee__track" role="list">
+          <li class="story"><img src="assets/travels/200.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук в карточке у стелы «Саратов»"><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story"><img src="assets/travels/201.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук у вокзала Сент-Панкрас в Лондоне"><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story"><img src="assets/travels/202.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на ладони на фоне ночного Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/103.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук над Пальм-Джумейрой в Дубае"><span class="story__tag" aria-hidden="true">🇦🇪 Дубай</span></li>
+          <li class="story"><img src="assets/travels/105.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на свитере, Москва"><span class="story__tag" aria-hidden="true">🇷🇺 Москва</span></li>
+          <li class="story"><img src="assets/travels/110.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на ладони в Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/102.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на крепости в Белграде"><span class="story__tag" aria-hidden="true">🇷🇸 Белград</span></li>
+          <li class="story"><img src="assets/travels/111.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на фоне Саратовского моста"><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story"><img src="assets/travels/101.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на ладони на фоне огней ночного Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/107.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук у музея с бирюзовым куполом в Ташкенте"><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+          <li class="story"><img src="assets/travels/108.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук в карточке в Энгельсе"><span class="story__tag" aria-hidden="true">🇷🇺 Энгельс</span></li>
+          <li class="story"><img src="assets/travels/208.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук у мозаики в Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/104.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на улице у Сент-Панкрас в Лондоне"><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story"><img src="assets/travels/205.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на фоне ночного Саратова"><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story"><img src="assets/travels/211.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на ковре, Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/203.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на песке на Мальдивах"><span class="story__tag" aria-hidden="true">🇲🇻 Мальдивы</span></li>
+          <li class="story"><img src="assets/travels/206.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на чемодане у Павелецкого вокзала в Москве"><span class="story__tag" aria-hidden="true">🇷🇺 Москва</span></li>
+          <li class="story"><img src="assets/travels/207.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на парапете у реки в Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/204.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук у медресе в Ташкенте"><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+          <li class="story"><img src="assets/travels/100.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук в карточке у памятника в Энгельсе"><span class="story__tag" aria-hidden="true">🇷🇺 Энгельс</span></li>
+          <li class="story"><img src="assets/travels/106.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук в красном свете, Тбилиси"><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story"><img src="assets/travels/210.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук у знака лондонского метро"><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story"><img src="assets/travels/209.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук в карточке на фоне Саратова"><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story"><img src="assets/travels/109.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Назук на фоне здания с куполом в Ташкенте"><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/200.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/201.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/202.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/103.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇦🇪 Дубай</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/105.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Москва</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/110.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/102.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇸 Белград</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/111.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/101.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/107.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/108.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Энгельс</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/208.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/104.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/205.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/211.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/203.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇲🇻 Мальдивы</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/206.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Москва</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/207.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/204.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/100.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Энгельс</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/106.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Тбилиси</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/210.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 Лондон</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/209.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Саратов</span></li>
+          <li class="story" aria-hidden="true"><img src="assets/travels/109.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Ташкент</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= РЕАКЦИИ ================= -->
   <section class="section section--ruled" id="reactions" aria-labelledby="reactions-title" hidden>
     <div class="container">
@@ -478,11 +558,37 @@
   <section class="section section--sunken" id="get" aria-labelledby="get-title">
     <div class="container">
       <p class="eyebrow">Как получить</p>
-      <div class="get__grid">
-        <h2 class="get__heading" id="get-title">Где взять значок</h2>
+      <div class="get__grid get__grid--pack">
         <div>
-          <p class="get__text">Тираж небольшой, поэтому магазина пока нет. Напишите любому из нас&nbsp;— договоримся, как передать значок.</p>
-          <p class="get__action"><a class="link-arrow" href="#authors">Написать нам <span aria-hidden="true">→</span></a></p>
+          <h2 class="sr-only" id="get-title">Сейчас значок стоит 450&nbsp;₽</h2>
+          <div class="pack" aria-hidden="true">
+            <div class="pack__card">
+              <p class="pack__kicker">Значок для своих</p>
+              <svg class="pack__title" viewBox="0 0 220 86">
+                <path id="pack-arc" d="M8 54 Q110 6 212 54" fill="none"/>
+                <text><textPath href="#pack-arc" startOffset="50%" text-anchor="middle">САРАТОВСКИЙ</textPath></text>
+                <text x="110" y="80" text-anchor="middle">НАЗУК</text>
+              </svg>
+              <img class="pack__pin" src="assets/nazuk.png" width="1254" height="1254" loading="lazy" decoding="async" alt="">
+              <p class="pack__year">2026</p>
+            </div>
+            <p class="pack__sticker"><span class="pack__now">сейчас стоит</span><span class="pack__sum">450<small>₽</small></span></p>
+          </div>
+        </div>
+        <div>
+          <ol class="route" role="list">
+            <li class="route__stop">
+              <span class="route__dot" aria-hidden="true">📍</span>
+              <h3 class="route__title">В&nbsp;Саратове</h3>
+              <p class="route__text">Живёте в&nbsp;Саратове или приехали к&nbsp;нам в&nbsp;гости? Совсем скоро значки появятся в&nbsp;магазинах города. А&nbsp;пока просто напишите нам, и&nbsp;мы договоримся.</p>
+            </li>
+            <li class="route__stop">
+              <span class="route__dot" aria-hidden="true">✈️</span>
+              <h3 class="route__title">В&nbsp;другом городе или стране</h3>
+              <p class="route__text">Если вы в&nbsp;другом городе или даже в&nbsp;другой стране, но&nbsp;очень хотите значок, смело пишите нам в&nbsp;личные сообщения. Мы с&nbsp;радостью поможем назуку найти вас в&nbsp;этом мире!</p>
+            </li>
+          </ol>
+          <p class="get__action"><a class="btn btn--primary" href="#authors">Написать нам <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </div>
@@ -497,14 +603,13 @@
         <div class="support__figure">
           <img class="support__pin" src="assets/nazuk.png" width="1254" height="1254"
                loading="lazy" decoding="async" alt="">
-          <p class="badge badge--solid support__stamp">2-я партия</p>
+          <p class="badge badge--solid support__stamp">Новая партия</p>
         </div>
 
         <div class="support__body">
-          <h2 class="support__heading" id="donate-title">Первая партия&nbsp;— бесплатно.<br>Поможете сделать вторую?</h2>
-          <p class="support__text">За значок мы денег не просим. Но если хочется помочь нам сделать следующую партию&nbsp;— можно поддержать производство.</p>
-          <p class="support__text">Имена и ники тех, кто задонатит, попадут на карточку-подложку второй партии.</p>
-          <p class="support__kicker">Так можно буквально попасть в историю саратовского назука.</p>
+          <h2 class="support__heading" id="donate-title">Первая партия разлетелась</h2>
+          <p class="support__text">Пилотные назуки мы&nbsp;раздавали за&nbsp;донат, и&nbsp;они закончились быстрее, чем мы&nbsp;ожидали. Во&nbsp;многом благодаря вашим донатам мы&nbsp;смогли испечь новую партию. Спасибо всем, кто поддержал!</p>
+          <p class="support__text">Если хочется и&nbsp;дальше помогать проекту, мы&nbsp;будем рады любой сумме. Каждый донат приближает следующую партию.</p>
         </div>
       </div>
     </div>
@@ -681,12 +786,72 @@
   })();
 </script>
 
+<script>
+  // Живой значок: наклон за курсором или гироскопом, блик по эмали
+  (function () {
+    var tilt = document.querySelector('.pin3d__tilt');
+    if (!tilt || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var MAX = 14;                       // наибольший наклон, градусы
+    var target = { x: 0, y: 0, g: 0 }, cur = { x: 0, y: 0, g: 0 }, raf = 0;
+
+    var render = function () {
+      cur.x += (target.x - cur.x) * 0.12;
+      cur.y += (target.y - cur.y) * 0.12;
+      cur.g += (target.g - cur.g) * 0.12;
+      tilt.style.setProperty('--rx', (-cur.y * MAX).toFixed(2) + 'deg');
+      tilt.style.setProperty('--ry', (cur.x * MAX).toFixed(2) + 'deg');
+      tilt.style.setProperty('--gx', (50 + cur.x * 50).toFixed(1) + '%');
+      tilt.style.setProperty('--gy', (50 + cur.y * 50).toFixed(1) + '%');
+      tilt.style.setProperty('--glare', cur.g.toFixed(3));
+      var still = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) + Math.abs(target.g - cur.g) < 0.001;
+      raf = still ? 0 : requestAnimationFrame(render);
+    };
+    var set = function (x, y, g) {
+      target.x = Math.max(-1, Math.min(1, x));
+      target.y = Math.max(-1, Math.min(1, y));
+      target.g = g;
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    // мышь: значок «смотрит» на курсор, где бы тот ни был на первом экране
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var hero = document.querySelector('.hero') || document.body;
+      hero.addEventListener('pointermove', function (e) {
+        var r = tilt.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) / (r.width * 1.5);
+        var y = (e.clientY - (r.top + r.height / 2)) / (r.height * 1.5);
+        set(x, y, 0.35 + 0.65 * Math.min(1, Math.hypot(x, y)));
+      });
+      hero.addEventListener('pointerleave', function () { set(0, 0, 0); });
+      return;
+    }
+
+    // телефон: наклон устройства; на iOS разрешение спрашивается по первому касанию
+    var base = null;
+    var onTilt = function (e) {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      set((e.gamma - base.g) / 25, (e.beta - base.b) / 25, 0.6);
+    };
+    var listen = function () { window.addEventListener('deviceorientation', onTilt); };
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      var ask = function () {
+        DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') listen(); }).catch(function () {});
+      };
+      document.addEventListener('touchend', ask, { once: true });
+    } else {
+      listen();
+    }
+  })();
+</script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 <!-- дата публикации в консоли: берётся из Last-Modified, который отдаёт GitHub Pages -->
 <script>
   (function () {
     var REPO = 'kvendingoldo/nazook-pin';
+    // версия сайта: дата и номер правки за день — повышается при каждом изменении
+    var VERSION = '2026.12.14.15';
 
     var human = function (value) {
       var d = new Date(value);
@@ -698,6 +863,7 @@
     };
 
     var site = {
+      version: VERSION,
       date: document.lastModified,
       // последний коммит по требованию — сетевой запрос только когда его позвали руками
       latest: function () {
@@ -714,8 +880,9 @@
     window.nazook = site;
 
     console.log(
-      '%cЗначок «Назук»%c' + shortDate(site.date) + '%c',
+      '%cЗначок «Назук»%cv' + VERSION + '%c' + shortDate(site.date) + '%c',
       'background:#a8551a;color:#fff;font-weight:700;padding:2px 8px;border-radius:4px 0 0 4px',
+      'background:#c9922f;color:#fff;font-weight:700;padding:2px 8px',
       'background:#33231a;color:#fff;padding:2px 8px;border-radius:0 4px 4px 0',
       ''
     );

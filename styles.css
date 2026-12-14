@@ -225,6 +225,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: .5em;
     min-height: 2.75rem;                    /* 44px — touch target */
     padding-inline: var(--space-5);
     border: 1px solid transparent;
@@ -238,8 +239,12 @@
     transition: background var(--duration) var(--ease),
                 border-color var(--duration) var(--ease),
                 color var(--duration) var(--ease),
-                box-shadow var(--duration) var(--ease);
+                box-shadow var(--duration) var(--ease),
+                transform var(--duration) var(--ease);
   }
+  .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+  /* нажатие «проседает», как кнопка в iOS */
+  .btn:active { transform: scale(.97); }
   .btn--primary {
     background: var(--accent);
     color: var(--text-inverse);
@@ -394,6 +399,32 @@
     filter: drop-shadow(0 1.5rem 1.75rem rgb(var(--shadow-rgb) / .22));
     animation: float 8s ease-in-out infinite;
   }
+  /* Живой значок: наклоняется за курсором (на телефоне — за наклоном телефона),
+     по эмали пробегает блик. Углы и положение блика пишет скрипт в --rx, --ry, --gx, --gy */
+  .pin3d { perspective: 900px; }
+  .pin3d__tilt {
+    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --glare: 0;
+    position: relative;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .pin3d__tilt img { width: 100%; }
+  /* блик живёт только в контуре значка: маска — сама картинка */
+  .pin3d__glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / .8), transparent 40%),
+      linear-gradient(115deg, transparent 32%, rgb(255 255 255 / .6) 48%, transparent 60%)
+        calc(var(--gx) * -1 + 100%) 0 / 250% 100% no-repeat;
+    mix-blend-mode: overlay;
+    opacity: var(--glare);
+    -webkit-mask: url("assets/nazuk.png") center / contain no-repeat;
+    mask: url("assets/nazuk.png") center / contain no-repeat;
+  }
+
   @keyframes float {
     from, to { transform: translateY(0); }
     50%      { transform: translateY(-.75rem); }
@@ -529,8 +560,164 @@
   }
   .get__heading { font-size: var(--text-xl); max-width: 16ch; }
   .get__text { color: var(--text-secondary); }
+  .get__text + .get__text { margin-block-start: var(--space-3); }
+  /* Два пути к значку — как маршрут на карте: точки, соединённые пунктиром */
+  .route {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .route__stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+  }
+  /* пунктир от точки к точке */
+  .route__stop:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(2.75rem + var(--space-2)) calc(var(--space-2) - var(--space-5));
+    inset-inline-start: calc(1.375rem - 1px);
+    border-inline-start: 2px dashed var(--border-strong);
+  }
+  .route__dot {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-sm);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .route__title {
+    align-self: center;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    font-size: var(--text-lg);
+    letter-spacing: -.01em;
+  }
+  .route__text { grid-column: 2; color: var(--text-secondary); }
 
   .get__action { margin-block-start: var(--space-4); }
+
+  /* --- Цена: значок на своей карточке-подложке (как его и продают),
+         сверху — круглый магазинный ценник --- */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pack {
+    position: relative;
+    width: min(16rem, 78%);
+    margin-block-start: var(--space-2);
+  }
+  .pack__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    aspect-ratio: 4 / 5;
+    padding: 1.1rem 1.1rem .9rem;
+    border-radius: 1rem;
+    background: linear-gradient(160deg, #f7f5fb, #ebe8f2);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, var(--shadow-md);
+    color: #3a2a2a;
+    font-family: Georgia, "Times New Roman", serif;
+    rotate: -2deg;
+    transition: rotate .5s var(--ease), translate .5s var(--ease);
+  }
+  .pack:hover .pack__card { rotate: 0deg; translate: 0 -4px; }
+  /* надпись сверху с орнаментом: линия — звёздочка — линия */
+  .pack__kicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    font-size: .55rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .pack__kicker::after,
+  .pack__year::before {
+    content: "✦";
+    width: 70%;
+    min-width: 6rem;
+    font-size: .5rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--accent);
+    background: linear-gradient(currentColor, currentColor) left center / 40% 1px no-repeat,
+                linear-gradient(currentColor, currentColor) right center / 40% 1px no-repeat;
+  }
+  .pack__title { width: 92%; margin-block-start: .2rem; overflow: visible; }
+  .pack__title text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    fill: #34283a;
+  }
+  .pack__pin {
+    width: 62%;
+    margin-block: auto;
+    filter: drop-shadow(0 .35rem .4rem rgb(var(--shadow-rgb) / .25));
+  }
+  .pack__year {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+  /* ценник: круглая наклейка, чуть набекрень, налезает на угол карточки */
+  .pack__sticker {
+    position: absolute;
+    inset-block-end: 2.25rem;
+    inset-inline-end: -3.75rem;
+    display: grid;
+    place-items: center;
+    place-content: center;
+    width: 7.75rem;
+    height: 7.75rem;
+    border-radius: 50%;
+    /* плоская наклейка цвета глазури: мягкий переход без бликов и объёма,
+       тонкий светлый кант по краю */
+    background: linear-gradient(160deg, #f2902c, #dc6a16);
+    box-shadow:
+      inset 0 0 0 3px rgb(255 240 220 / .3),
+      0 6px 14px -8px rgb(var(--shadow-rgb) / .4);
+    color: var(--text-inverse);
+    line-height: 1;
+    text-align: center;
+    rotate: 6deg;
+    transition: rotate .5s var(--ease);
+  }
+  .pack:hover .pack__sticker { rotate: -3deg; }
+  .pack__now {
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+  .pack__sum {
+    font-size: 2.6rem;
+    font-weight: 900;
+    letter-spacing: -.04em;
+  }
+  .pack__sum small { margin-inline-start: .08em; font-size: .5em; font-weight: 800; vertical-align: .55em; }
 
   /* --- Поддержать: единственный яркий центр полосы. Тёплая карточка,
      иллюстрация — её часть, бейдж тиража над заголовком --- */
@@ -568,16 +755,6 @@
     max-width: 52ch;
     color: var(--text-secondary);
     text-wrap: pretty;
-  }
-  /* punchline — единственная акцентная строка блока */
-  .support__kicker {
-    max-width: 44ch;
-    margin-block-start: var(--space-6);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--accent);
-    text-wrap: balance;
   }
 
   /* вторая секция той же полосы: без повторной линии сверху */
@@ -621,6 +798,119 @@
      RESPONSIVE — композиция, а не сжатие
      ============================================================ */
 
+  /* --- Назук путешествует: лента сторис, как в Instagram;
+         последняя карточка зовёт прислать своё фото --- */
+  .travels__accent { color: var(--accent); }
+  .travels__heading { max-width: 18ch; }
+
+  /* Instagram — мини-карточка профиля, как в самом приложении */
+  .igcard {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+  .igcard:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .igcard:active { transform: scale(.98); }
+  /* кольцо, как у аккаунта со свежими сторис */
+  .igcard__avatar {
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 2px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--accent-quote), var(--accent) 60%, #c2410c);
+  }
+  .igcard__avatar img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    border: 2px solid var(--surface-raised);
+    border-radius: 50%;
+    background: var(--sky);
+    object-fit: contain;
+  }
+  .igcard__text { display: grid; line-height: 1.25; }
+  .igcard__name { font-weight: 700; }
+  .igcard__sub { font-size: var(--text-2xs); color: var(--text-secondary); }
+  .igcard__btn {
+    margin-inline-start: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--text-inverse);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  /* Лента фото: в границах текста, медленно едет сама; под курсором замирает */
+  .marquee {
+    margin-block-start: var(--space-7);
+    overflow: hidden;
+  }
+  .marquee__track {
+    --story-w: 10.5rem;
+    --gap: var(--space-3);
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+    margin: 0;
+    padding: var(--space-2) 0 var(--space-5);
+    list-style: none;
+    animation: marquee 120s linear infinite;
+  }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  /* лента продублирована: сдвиг ровно на половину + полшага — стык незаметен */
+  @keyframes marquee {
+    to { transform: translateX(calc(-50% - var(--gap) / 2)); }
+  }
+  .story {
+    position: relative;
+    flex: none;
+    width: var(--story-w);
+    aspect-ratio: 240 / 408;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--surface-sunken);
+    box-shadow: var(--shadow-sm);
+  }
+  .story img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s var(--ease);
+  }
+  .story:hover img { transform: scale(1.05); }
+  /* плашка места: флаг и город, как геометка в сторис */
+  .story__tag {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    max-width: calc(100% - var(--space-4));
+    padding: .2rem .55rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 253 248 / .88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* Планшет: значок уступает место тексту, история в одну колонку */
   @media (max-width: 60rem) {
     /* одна колонка — но не во всю ширину: длина строки остаётся читаемой */
@@ -639,11 +929,16 @@
       font-size: .6875rem;
       letter-spacing: .1em;
     }
-    .support__text, .support__kicker { max-width: 62ch; }
+    .support__text { max-width: 62ch; }
     .hero__grid { gap: var(--space-5); padding-block-end: clamp(8rem, 30vw, 15rem); }
     .hero__bridge { height: clamp(8rem, 26vw, 15rem); }
     .hero__pin  { width: min(15rem, 100%); }
-    .authors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 30rem; }
+    /* планшет: команда остаётся одним рядом из пятерых, аватары поменьше */
+    .authors__list { gap: var(--space-4); }
+    .avatar { width: 6.5rem; height: 6.5rem; }
+    /* «Как получить»: карточка с ценником остаётся слева от текста */
+    .get__grid--pack { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-5) 5.5rem; }
+    .get__grid--pack .pack { width: 100%; }
     .carousel__track { --per-view: 2; }
   }
 
@@ -664,7 +959,20 @@
     .hero__actions { width: 100%; flex-direction: column; align-items: stretch; }
     .hero__actions .btn { width: 100%; }
     .support { padding: var(--space-5); }
+    .marquee { margin-block-start: var(--space-5); }
+    /* карточка Instagram и кнопка — во всю ширину, как кнопки первого экрана */
+    .igcard { display: flex; width: 100%; }
+    .igcard__text { flex: 1; min-width: 0; }
+    .igcard__name,
+    .igcard__sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .igcard__btn { margin-inline-start: 0; padding-inline: var(--space-3); }
+    .igcard__name { font-size: var(--text-xs); }
+    .igcard__avatar { width: 2.75rem; height: 2.75rem; }
+    .get__action .btn { width: 100%; }
+    .marquee__track { --story-w: 8.5rem; }
     .authors__list { grid-template-columns: minmax(0, 1fr); max-width: 22rem; }
+    .get__grid--pack { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .get__grid--pack .pack { width: min(16rem, 78%); }
     /* соседняя карточка выглядывает из-за края — видно, что ряд листается */
     .carousel__track { --per-view: 1.15; --gap: var(--space-4); }
     .carousel__nav { display: none; }
@@ -689,5 +997,10 @@
     html { scroll-behavior: auto; }
     .carousel__track { scroll-behavior: auto; }
     .hero__pin { animation: none; }
+    /* без движения лента просто листается пальцем, дубли прячутся */
+    .marquee { overflow-x: auto; }
+    .marquee__track { animation: none; }
+    .marquee__track [aria-hidden="true"] { display: none; }
+    .pin3d__glare { display: none; }
     *, *::before, *::after { transition-duration: .01ms !important; }
   }

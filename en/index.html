@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="../assets/nazuk.png" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="../styles.css?v=2026.12.14.15">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDTZP5RLRK"></script>
@@ -82,15 +82,20 @@
         </p>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#story">The story</a>
-          <a class="btn btn--secondary" href="#authors">Who we are</a>
+          <a class="btn btn--primary" href="#get">I want one</a>
+          <a class="btn btn--secondary" href="#story">The story</a>
         </div>
       </div>
 
       <div class="hero__pin-wrap">
-        <img class="hero__pin" src="../assets/nazuk.png" width="1254" height="1254"
-             fetchpriority="high" decoding="async"
-             alt="Nazook enamel pin — two pieces of pastry with a golden crust">
+        <div class="hero__pin pin3d">
+          <div class="pin3d__tilt">
+            <img src="../assets/nazuk.png" width="1254" height="1254"
+                 fetchpriority="high" decoding="async"
+                 alt="Nazook enamel pin — two pieces of pastry with a golden crust">
+            <span class="pin3d__glare" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -415,6 +420,81 @@
     </div>
   </section>
 
+  <!-- ================= NAZOOK TRAVELS ================= -->
+  <section class="section section--ruled" id="travels" aria-labelledby="travels-title">
+    <div class="container">
+      <p class="eyebrow">Nazook travels</p>
+      <div class="get__grid">
+        <h2 class="get__heading travels__heading" id="travels-title">Send us photos of&nbsp;your nazook <span class="travels__accent">from all over the world</span></h2>
+        <div>
+          <p class="get__text">Nazook has already made it from Saratov to London, Tbilisi, Dubai and even the Maldives. We would love to see where it goes next.</p>
+          <p class="get__text">Take a photo of your pin against a favourite place, a landmark or just a nice view, and tag us in a story or a post. We will happily share your photos!</p>
+          <a class="igcard" href="https://www.instagram.com/nazook.saratov" target="_blank" rel="noopener" aria-label="Open nazook on Instagram">
+            <span class="igcard__avatar"><img src="../assets/nazuk.png" width="1254" height="1254" loading="lazy" decoding="async" alt=""></span>
+            <span class="igcard__text">
+              <span class="igcard__name">nazook.saratov</span>
+              <span class="igcard__sub">Nazook · Saratov pin</span>
+            </span>
+            <span class="igcard__btn" aria-hidden="true">Open</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="marquee" role="region" aria-label="Photos of nazook on its travels">
+        <ul class="marquee__track" role="list">
+          <li class="story"><img src="../assets/travels/200.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on its card by the Saratov sign"><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story"><img src="../assets/travels/201.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook at St Pancras station, London"><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story"><img src="../assets/travels/202.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook in a palm against Tbilisi at night"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/103.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook above Palm Jumeirah, Dubai"><span class="story__tag" aria-hidden="true">🇦🇪 Dubai</span></li>
+          <li class="story"><img src="../assets/travels/105.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on a sweater, Moscow"><span class="story__tag" aria-hidden="true">🇷🇺 Moscow</span></li>
+          <li class="story"><img src="../assets/travels/110.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook in a palm in Tbilisi"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/102.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook at the fortress in Belgrade"><span class="story__tag" aria-hidden="true">🇷🇸 Belgrade</span></li>
+          <li class="story"><img src="../assets/travels/111.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook in front of the Saratov bridge"><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story"><img src="../assets/travels/101.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook in a palm against the lights of Tbilisi at night"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/107.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook by a museum with a turquoise dome, Tashkent"><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+          <li class="story"><img src="../assets/travels/108.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on its card in Engels"><span class="story__tag" aria-hidden="true">🇷🇺 Engels</span></li>
+          <li class="story"><img src="../assets/travels/208.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook by a mosaic in Tbilisi"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/104.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on the street by St Pancras, London"><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story"><img src="../assets/travels/205.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook against Saratov at night"><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story"><img src="../assets/travels/211.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on a carpet, Tbilisi"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/203.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on the sand in the Maldives"><span class="story__tag" aria-hidden="true">🇲🇻 Maldives</span></li>
+          <li class="story"><img src="../assets/travels/206.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on a suitcase by Paveletsky station, Moscow"><span class="story__tag" aria-hidden="true">🇷🇺 Moscow</span></li>
+          <li class="story"><img src="../assets/travels/207.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on a riverside parapet in Tbilisi"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/204.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook by a madrasa in Tashkent"><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+          <li class="story"><img src="../assets/travels/100.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on its card by a monument in Engels"><span class="story__tag" aria-hidden="true">🇷🇺 Engels</span></li>
+          <li class="story"><img src="../assets/travels/106.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook in red light, Tbilisi"><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story"><img src="../assets/travels/210.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook by a London Underground sign"><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story"><img src="../assets/travels/209.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook on its card against Saratov"><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story"><img src="../assets/travels/109.jpg" width="240" height="408" loading="lazy" decoding="async" alt="Nazook by a domed building in Tashkent"><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/200.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/201.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/202.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/103.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇦🇪 Dubai</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/105.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Moscow</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/110.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/102.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇸 Belgrade</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/111.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/101.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/107.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/108.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Engels</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/208.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/104.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/205.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/211.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/203.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇲🇻 Maldives</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/206.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Moscow</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/207.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/204.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/100.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Engels</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/106.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇪 Tbilisi</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/210.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇬🇧 London</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/209.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇷🇺 Saratov</span></li>
+          <li class="story" aria-hidden="true"><img src="../assets/travels/109.jpg" width="240" height="408" loading="lazy" decoding="async" alt=""><span class="story__tag" aria-hidden="true">🇺🇿 Tashkent</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= REACTIONS ================= -->
   <section class="section section--ruled" id="reactions" aria-labelledby="reactions-title" hidden>
     <div class="container">
@@ -478,11 +558,37 @@
   <section class="section section--sunken" id="get" aria-labelledby="get-title">
     <div class="container">
       <p class="eyebrow">How to get one</p>
-      <div class="get__grid">
-        <h2 class="get__heading" id="get-title">Where to get a pin</h2>
+      <div class="get__grid get__grid--pack">
         <div>
-          <p class="get__text">The run is small, so there is no shop yet. Write to any of us and we will work out how to get a pin to you.</p>
-          <p class="get__action"><a class="link-arrow" href="#authors">Write to us <span aria-hidden="true">&rarr;</span></a></p>
+          <h2 class="sr-only" id="get-title">The pin now costs 450&nbsp;₽</h2>
+          <div class="pack" aria-hidden="true">
+            <div class="pack__card">
+              <p class="pack__kicker">Значок для своих</p>
+              <svg class="pack__title" viewBox="0 0 220 86">
+                <path id="pack-arc" d="M8 54 Q110 6 212 54" fill="none"/>
+                <text><textPath href="#pack-arc" startOffset="50%" text-anchor="middle">САРАТОВСКИЙ</textPath></text>
+                <text x="110" y="80" text-anchor="middle">НАЗУК</text>
+              </svg>
+              <img class="pack__pin" src="../assets/nazuk.png" width="1254" height="1254" loading="lazy" decoding="async" alt="">
+              <p class="pack__year">2026</p>
+            </div>
+            <p class="pack__sticker"><span class="pack__now">now only</span><span class="pack__sum">450<small>₽</small></span></p>
+          </div>
+        </div>
+        <div>
+          <ol class="route" role="list">
+            <li class="route__stop">
+              <span class="route__dot" aria-hidden="true">📍</span>
+              <h3 class="route__title">In&nbsp;Saratov</h3>
+              <p class="route__text">Live in Saratov or just visiting? The pins will be in local shops very soon. Until then, just write to us and we will sort it out.</p>
+            </li>
+            <li class="route__stop">
+              <span class="route__dot" aria-hidden="true">✈️</span>
+              <h3 class="route__title">In&nbsp;another city or country</h3>
+              <p class="route__text">If you are in another city or even another country but really want a pin, feel free to message us directly. We will gladly help nazook find you, wherever you are in the world!</p>
+            </li>
+          </ol>
+          <p class="get__action"><a class="btn btn--primary" href="#authors">Message us <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </div>
@@ -497,14 +603,13 @@
         <div class="support__figure">
           <img class="support__pin" src="../assets/nazuk.png" width="1254" height="1254"
                loading="lazy" decoding="async" alt="">
-          <p class="badge badge--solid support__stamp">2nd run</p>
+          <p class="badge badge--solid support__stamp">New run</p>
         </div>
 
         <div class="support__body">
-          <h2 class="support__heading" id="donate-title">The first run is free.<br>Help us make the second?</h2>
-          <p class="support__text">We are not asking for money for the pin. But if you feel like helping the next run happen, you can chip in for production.</p>
-          <p class="support__text">The names and nicknames of everyone who donates go on the backing card of the second run.</p>
-          <p class="support__kicker">So you can quite literally end up in the history of the Saratov nazook.</p>
+          <h2 class="support__heading" id="donate-title">The first run flew off the shelves</h2>
+          <p class="support__text">We gave out the pilot nazooks for donations, and they ran out faster than we expected. Largely thanks to your donations, we were able to bake a new run. Thank you to everyone who chipped in!</p>
+          <p class="support__text">If you would like to keep supporting the project, any amount is welcome. Every donation brings the next run closer.</p>
         </div>
       </div>
     </div>
@@ -681,12 +786,72 @@
   })();
 </script>
 
+<script>
+  // Живой значок: наклон за курсором или гироскопом, блик по эмали
+  (function () {
+    var tilt = document.querySelector('.pin3d__tilt');
+    if (!tilt || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var MAX = 14;                       // наибольший наклон, градусы
+    var target = { x: 0, y: 0, g: 0 }, cur = { x: 0, y: 0, g: 0 }, raf = 0;
+
+    var render = function () {
+      cur.x += (target.x - cur.x) * 0.12;
+      cur.y += (target.y - cur.y) * 0.12;
+      cur.g += (target.g - cur.g) * 0.12;
+      tilt.style.setProperty('--rx', (-cur.y * MAX).toFixed(2) + 'deg');
+      tilt.style.setProperty('--ry', (cur.x * MAX).toFixed(2) + 'deg');
+      tilt.style.setProperty('--gx', (50 + cur.x * 50).toFixed(1) + '%');
+      tilt.style.setProperty('--gy', (50 + cur.y * 50).toFixed(1) + '%');
+      tilt.style.setProperty('--glare', cur.g.toFixed(3));
+      var still = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) + Math.abs(target.g - cur.g) < 0.001;
+      raf = still ? 0 : requestAnimationFrame(render);
+    };
+    var set = function (x, y, g) {
+      target.x = Math.max(-1, Math.min(1, x));
+      target.y = Math.max(-1, Math.min(1, y));
+      target.g = g;
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    // мышь: значок «смотрит» на курсор, где бы тот ни был на первом экране
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var hero = document.querySelector('.hero') || document.body;
+      hero.addEventListener('pointermove', function (e) {
+        var r = tilt.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) / (r.width * 1.5);
+        var y = (e.clientY - (r.top + r.height / 2)) / (r.height * 1.5);
+        set(x, y, 0.35 + 0.65 * Math.min(1, Math.hypot(x, y)));
+      });
+      hero.addEventListener('pointerleave', function () { set(0, 0, 0); });
+      return;
+    }
+
+    // телефон: наклон устройства; на iOS разрешение спрашивается по первому касанию
+    var base = null;
+    var onTilt = function (e) {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      set((e.gamma - base.g) / 25, (e.beta - base.b) / 25, 0.6);
+    };
+    var listen = function () { window.addEventListener('deviceorientation', onTilt); };
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      var ask = function () {
+        DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') listen(); }).catch(function () {});
+      };
+      document.addEventListener('touchend', ask, { once: true });
+    } else {
+      listen();
+    }
+  })();
+</script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 <!-- publish date in the console: taken from Last-Modified, which GitHub Pages sends -->
 <script>
   (function () {
     var REPO = 'kvendingoldo/nazook-pin';
+    // site version: date plus edit number for that day, bumped on every change
+    var VERSION = '2026.12.14.15';
 
     var human = function (value) {
       var d = new Date(value);
@@ -698,6 +863,7 @@
     };
 
     var site = {
+      version: VERSION,
       date: document.lastModified,
       // latest commit on demand — the network request happens only when called by hand
       latest: function () {
@@ -714,8 +880,9 @@
     window.nazook = site;
 
     console.log(
-      '%cNazook Pin%c' + shortDate(site.date) + '%c',
+      '%cNazook Pin%cv' + VERSION + '%c' + shortDate(site.date) + '%c',
       'background:#a8551a;color:#fff;font-weight:700;padding:2px 8px;border-radius:4px 0 0 4px',
+      'background:#c9922f;color:#fff;font-weight:700;padding:2px 8px',
       'background:#33231a;color:#fff;padding:2px 8px;border-radius:0 4px 4px 0',
       ''
     );
